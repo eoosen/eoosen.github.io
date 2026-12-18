@@ -1,0 +1,61 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">{{ page.kicker }}</p>
+    <h1>{{ page.headline }}</h1>
+    <p class="lede">{{ page.lede }}</p>
+    <div class="buttons">
+      <a class="button" href="{{ site.baseurl }}/dispatches/">Read the dispatches</a>
+      <a class="button button-outline" href="{{ site.baseurl }}/the-work/">See the work</a>
+    </div>
+  </div>
+  <div class="hero-chart">
+    {% include dot-chart.html %}
+  </div>
+</section>
+
+<section class="path">
+  <h2 class="label">Path so far</h2>
+  <ol class="timeline">
+    {% for step in site.data.path %}
+      <li{% if step.next %} class="is-next"{% endif %}>
+        <p class="timeline-year">{{ step.year }}</p>
+        <p>{{ step.text }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <h2 class="label">Dispatches</h2>
+    {% assign real_posts = site.posts %}
+    {% if real_posts.size > 0 %}
+      <ul class="card-list">
+        {% for post in real_posts limit: 3 %}
+          <li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <ul class="card-list">
+        {% for title in page.draft_dispatches %}
+          <li><span>{{ title }}</span></li>
+        {% endfor %}
+      </ul>
+      <p class="card-note">Draft titles</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2 class="label">State of Play</h2>
+    {% include state-of-play.html %}
+  </div>
+
+  <div class="card card-dark">
+    <h2 class="label">Work with me</h2>
+    <p class="card-statement">{{ page.work_with_me }}</p>
+    <a href="{{ site.baseurl }}/say-hello/">Say hello</a>
+  </div>
+</section>

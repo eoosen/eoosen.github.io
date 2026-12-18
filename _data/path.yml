@@ -1,0 +1,11 @@
+# "Path so far" timeline on the home page.
+# Add, remove or reorder entries freely. Set next: true on the one still ahead.
+- year: "2018"
+  text: "Best Article, Canadian Psychology (co-authored)"
+- year: "2020"
+  text: "PhD, York University: McGill psychology and Donald Hebb"
+- year: "2026"
+  text: "Talk: Confident and Wrong, AI in the public service, SFU"
+- year: "Next"
+  text: "[PLACEHOLDER: what you're working toward]"
+  next: true

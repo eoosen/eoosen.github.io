@@ -1,0 +1,5 @@
+<dl class="state">
+  {% for row in site.data.state_of_play %}
+    <dt>{{ row.label | upcase }}</dt><dd>{{ row.value }}</dd>
+  {% endfor %}
+</dl>
