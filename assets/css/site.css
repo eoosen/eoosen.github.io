@@ -211,3 +211,14 @@ button.tag:hover,a.tag:hover,.tag[aria-pressed="true"]{background:var(--emerald)
 .page-body li.month{padding-left:0;margin-bottom:0}
 .page-body .month-label{font:400 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .page-body .stream .item,.page-body .stream .arc{margin-bottom:0}
+
+/* Now page and the home card's link */
+.now-more{position:relative;margin-top:14px;font:400 12px/1.5 var(--mono)}
+.now-full{font:400 clamp(17px,1.9vw,19px)/1.6 var(--display);font-variation-settings:"opsz" 24}
+.now-full p{margin:0 0 1em}
+.now-full strong{font-weight:600;color:var(--amethyst)}
+.now-stamp{margin-top:18px!important;font-size:14px;color:var(--muted)}
+.page-body .now-tags{padding-right:0;margin:8px 0 0}
+.page-body ol.previously li{padding-left:0}
+.page-body ol.previously li::before{content:none}
+.previously .muted{display:block;font-size:14px}

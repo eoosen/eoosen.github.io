@@ -28,8 +28,9 @@ layout: default
         <h2 class="label" id="now-label">Now</h2>
         <p class="updated" data-updated="{{ now.date | date: '%Y-%m-%d' }}">Updated {{ now.date | date: "%b %-d" }}</p>
       </div>
-      <div class="now-text">{{ now.content | markdownify }}</div>
+      <div class="now-text">{% if now.summary %}<p>{{ now.summary }}</p>{% else %}{{ now.content | markdownify }}{% endif %}</div>
       {% include now-tags.html now=now %}
+      <p class="now-more"><a class="ul" href="{{ '/now/' | relative_url }}">More on my now page →</a></p>
       {% include sprig.html class="sway" %}
     </section>
     {%- endif %}

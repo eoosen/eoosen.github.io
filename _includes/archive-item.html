@@ -4,7 +4,7 @@
 <p class="meta"><span class="kind">{% case item_type %}{% when "note" %}Note · #{{ d.mode }}{% when "now" %}Now{% when "talk" %}Talk{% when "blog" %}{{ site.blog.name }}{% when "elsewhere" %}{{ d.source }}{% else %}{{ d.kind | replace: "dataviz", "Data viz" | capitalize }}{% endcase %}</span> · <time datetime="{{ d.date | date_to_xmlschema }}">{% include date.html item=d %}</time>{% if d.earlier %} · <span class="label-earlier">Earlier work</span>{% endif %}</p>
 {%- case item_type -%}
 {%- when "note" %}<div class="note-text"><a class="plain" href="{{ d.url | relative_url }}">{{ d.content | strip_html | strip }}</a></div>
-{%- when "now" %}<div class="note-text"><a class="plain" href="{{ d.url | relative_url }}">{{ d.content | strip_html | strip }}</a></div>
+{%- when "now" %}<div class="note-text"><a class="plain" href="{{ d.url | relative_url }}">{{ d.summary | default: d.content | strip_html | strip }}</a></div>
 {%- when "blog", "elsewhere" %}<p class="item-title"><a class="ul" href="{{ d.link }}">{{ d.title }}</a>{% if d.archived %} <a class="archived" href="{{ d.archived }}">archived</a>{% endif %}</p>{% if d.summary %}<p class="item-sub">{{ d.summary }}</p>{% endif %}
 {%- else %}<p class="item-title"><a class="ul" href="{{ d.url | relative_url }}">{{ d.title }}</a></p>{% if d.venue %}<p class="item-sub">{{ d.venue }}</p>{% endif %}
 {%- endcase %}

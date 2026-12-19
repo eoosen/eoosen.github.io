@@ -27,14 +27,17 @@ Address: `/notes/YYYY-MM-DD-short-slug/`. Notes appear on the home page, the Not
 ```yaml
 ---
 date: 2026-12-18
+summary: "One or two sentences for the home card."
 reading: "[book or article]"
 making: "[project]"
 wondering: "[question]"
 ---
-Two or three sentences on what I'm up to this month.
+The fuller Now for the /now page: a few short paragraphs, written the way I'd catch up an old friend.
 ```
 
-The newest file is shown on the home page. Older ones stay in the Archive.
+The home page Now card shows the newest file's `summary`, ending "More on my now page →". The `/now` page shows its full text, the date and the nownownow.com line, with every older Now under "Previously". Old ones also stay in the Archive, each at `/now/YYYY-MM/`.
+
+How to write it: what I'd tell a friend I hadn't seen in a year. My focus and priorities, not news, holidays or reactions to events.
 
 ### Work item: `_work/YYYY-MM-DD-short-slug.md`
 
@@ -98,7 +101,7 @@ When a work or Elsewhere item links out, save the page at <https://web.archive.o
 One message a month, in plain words:
 
 > Monthly update for ericoosenbrug.com:
-> **Now:** [two or three sentences]
+> **Now:** [a few short paragraphs, plus a one-or-two-sentence summary for the home card]
 > **Reading:** [title] · **Making:** [thing] · **Wondering:** [question]
 > **Notes:** [any notes, each with reading / making / wondering]
 > **Elsewhere:** [links to anything I published elsewhere this month]
@@ -118,7 +121,7 @@ Content updates (notes, Now, Elsewhere, work items) can go straight to `master`.
 | `assets/js/site.js` | Live clock and season, "updated N days ago", filters, contact form |
 | `assets/fonts/` | Fraunces, Inter and JetBrains Mono (SIL Open Font License) |
 | `feed.xml` | The RSS feed of notes |
-| `about.md`, `work.html`, `notes.html`, `archive.html`, `say-hello.html`, `colophon.md`, `404.html` | The pages |
+| `now.html`, `about.md`, `work.html`, `notes.html`, `archive.html`, `say-hello.html`, `colophon.md`, `404.html` | The pages |
 
 ## Running it on a computer (optional)
 
