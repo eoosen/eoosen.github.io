@@ -1,0 +1,12 @@
+# Numbered links in the left column, in order
+- title: About me
+  url: /about/
+- title: Work
+  url: /work/
+- title: Notes
+  url: /notes/
+- title: Say hello
+  url: /say-hello/
+- title: Thinking Through AI
+  url: https://ai.ericoosenbrug.com
+  external: true

@@ -1,86 +1,94 @@
-#
-# This file contains configuration flags to customize your site
-#
+# Site settings for ericoosenbrug.com
+# How to add content: see README.md.
 
-# Name of your site (displayed in the header)
-name: Eric Oosenbrug
-
-# Short bio or description (displayed in the header)
-description: dot com
-
-# URL of your avatar or profile pic (you could use your GitHub profile pic)
-avatar: https://raw.githubusercontent.com/barryclark/jekyll-now/master/images/jekyll-logo.png
-
-#
-# Flags below are optional
-#
-
-# Includes an icon in the footer for each username you enter
-footer-links:
-  dribbble:
-  email: oosenbrug@gmail.com
-  facebook:
-  flickr:
-  github: eoosen
-  instagram: eoosen
-  linkedin: eric-oosenbrug-5a123a109
-  pinterest:
-  rss: # just type anything here for a working RSS icon
-  twitter: eric_o
-  stackoverflow: # your stackoverflow profile, e.g. "users/50476/bart-kiers"
-  youtube: # channel/<your_long_string> or user/<user-name>
-  googleplus: # anything in your profile username that comes after plus.google.com/
-
-
-# Enter your Disqus shortname (not your username) to enable commenting on posts
-# You can find your shortname on the Settings page of your Disqus account
-disqus:
-
-# Enter your Google Analytics web tracking code (e.g. UA-2110908-2) to activate tracking
-google_analytics:
-
-# Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
-# Used for Sitemap.xml and your RSS feed
-url:
-
-# If you're hosting your site at a Project repository on GitHub pages
-# (http://yourusername.github.io/repository-name)
-# and NOT your User repository (http://yourusername.github.io)
-# then add in the baseurl here, like this: "/repository-name"
+title: Eric Oosenbrug
+description: "Researcher and historian of psychology, interested in how institutions come to know people, and what they miss."
+url: "https://ericoosenbrug.com"
 baseurl: ""
+lang: en
+timezone: America/Vancouver
+author:
+  name: Eric Oosenbrug
 
-#
-# !! You don't need to change any of the configuration flags below !!
-#
+# Shown in the left column and the live strip
+location: "Victoria, BC"
+open_to: "Open to speaking, consulting and collaboration"
+views: "Views here are my own and don't represent my employer."
+blog:
+  name: "Thinking Through AI"
+  url: "https://ai.ericoosenbrug.com"
 
-permalink: /:title/
+# Contact form (Web3Forms). The access key is public by design.
+web3forms_key: "33b39104-4bd6-43c5-a201-acc386d29265"
 
-# The release of Jekyll Now that you're using
-version: v1.2.0
+# Visitor counts (GoatCounter, no cookies)
+goatcounter: "https://eoosen.goatcounter.com/count"
 
-# Jekyll 3 now only supports Kramdown for Markdown
+# Link preview card used when the site is shared
+twitter:
+  card: summary_large_image
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image: /assets/img/og-card.png
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+      image: /assets/img/og-card.png
+  - scope:
+      path: ""
+      type: work
+    values:
+      layout: work-item
+  - scope:
+      path: ""
+      type: now
+    values:
+      layout: now
+      image: /assets/img/og-card.png
+
+# Content. One Markdown file per item (formats in README.md).
+# Permanent addresses: once published, these never change.
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+  work:
+    output: true
+    permalink: /work/:name/
+  now:
+    output: true
+    permalink: /now/:name/
+  elsewhere:
+    output: false
+
+# A topic tag becomes a visible filter once it has this many notes
+topic_threshold: 3
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# The RSS feed is the template feed.xml (it includes notes);
+# jekyll-feed sees that file and leaves it alone.
+
+markdown: kramdown
 kramdown:
-  # Use GitHub flavored markdown, including triple backtick fenced code blocks
   input: GFM
-  # Jekyll 3 and GitHub Pages now only support rouge for syntax highlighting
-  syntax_highlighter: rouge
-  syntax_highlighter_opts:
-    # Use existing pygments syntax highlighting css
-    css_class: 'highlight'
 
-# Set the Sass partials directory, as we're using @imports
 sass:
-  style: :expanded # You might prefer to minify using :compressed
+  style: compressed
 
-# Use the following plug-ins
-gems:
-  - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
-  - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
-
-# Exclude these files from your production _site
 exclude:
+  - README.md
+  - LICENSE
   - Gemfile
   - Gemfile.lock
-  - LICENSE
-  - README.md
-  - CNAME
+  - _posts
+  - images
+  - _templates

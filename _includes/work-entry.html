@@ -1,0 +1,15 @@
+{%- assign w = include.item -%}
+{%- include item-type.html item=w -%}
+<li class="work-entry item-{{ item_type }}{% if w.earlier %} is-earlier{% endif %}" id="{{ w.slug }}">
+  <span class="marker" aria-hidden="true"></span>
+  <p class="meta"><a class="meta-date" href="{{ w.url | relative_url }}"><time datetime="{{ w.date | date_to_xmlschema }}">{% include date.html item=w format="%b %-d, %Y" %}</time></a>{% if w.earlier %} · <span class="label-earlier">Earlier work</span>{% endif %}</p>
+  {%- if w.citation %}
+  <p class="citation">{{ w.citation | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+  {%- else %}
+  <p class="item-title">{% if w.link %}<a class="ul" href="{{ w.link }}">{{ w.title }}</a>{% else %}{{ w.title }}{% endif %}</p>
+  {%- if w.venue %}<p class="item-sub">{{ w.venue }}</p>{% endif %}
+  {%- if w.summary %}<p class="item-summary">{{ w.summary }}</p>{% endif %}
+  {%- endif %}
+  {%- if w.image %}<a class="work-thumb" href="{{ w.link }}"><img src="{{ w.image | relative_url }}" alt="{{ w.title }}" loading="lazy" width="{% if w.image contains 'midnight' %}1185{% else %}1179{% endif %}" height="{% if w.image contains 'midnight' %}667{% else %}784{% endif %}"></a>{% endif %}
+  {% include work-links.html item=w %}
+</li>

@@ -1,0 +1,6 @@
+{%- comment -%} Sets item_type to note, talk, work, blog or elsewhere {%- endcomment -%}
+{%- if include.item.collection == "notes" -%}{%- assign item_type = "note" -%}
+{%- elsif include.item.collection == "elsewhere" -%}{%- if include.item.source == site.blog.name -%}{%- assign item_type = "blog" -%}{%- else -%}{%- assign item_type = "elsewhere" -%}{%- endif -%}
+{%- elsif include.item.collection == "now" -%}{%- assign item_type = "now" -%}
+{%- elsif include.item.kind == "talk" -%}{%- assign item_type = "talk" -%}
+{%- else -%}{%- assign item_type = "work" -%}{%- endif -%}

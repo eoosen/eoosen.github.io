@@ -1,0 +1,24 @@
+{%- assign item = include.item -%}
+{%- include item-type.html item=item -%}
+{%- assign topics_attr = item.topics | join: " " -%}
+<li class="item item-{{ item_type }}" id="{{ item.collection }}-{{ item.slug }}" data-type="{{ item_type }}"{% if item.mode %} data-mode="{{ item.mode }}"{% endif %}{% if topics_attr != "" %} data-topics="{{ topics_attr }}"{% endif %}>
+  <span class="marker" aria-hidden="true"></span>
+  <p class="meta">
+    {%- case item_type -%}
+      {%- when "note" -%}<span class="kind">Note</span> · <a class="meta-date" href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date_to_xmlschema }}">{% include date.html item=item %}</time></a> {% include note-tags.html note=item %}
+      {%- when "blog" -%}<span class="kind">{{ site.blog.name }}</span> · <time datetime="{{ item.date | date_to_xmlschema }}">{% include date.html item=item %}</time>
+      {%- when "elsewhere" -%}<span class="kind">{{ item.source }}</span> · <time datetime="{{ item.date | date_to_xmlschema }}">{% include date.html item=item %}</time>
+      {%- else -%}<span class="kind">{% if item_type == "talk" %}Talk{% else %}Work{% endif %}</span> · <a class="meta-date" href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date_to_xmlschema }}">{% include date.html item=item %}</time></a>
+    {%- endcase -%}
+  </p>
+  {%- if item_type == "note" %}
+  <div class="note-text">{{ item.content | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if item.link %} <a class="note-link" href="{{ item.link }}">link →</a>{% endif %}</div>
+  {%- else -%}
+    {%- assign title = item.title -%}{%- assign sub = item.summary -%}
+    {%- if item_type == "blog" and title contains ' ("' -%}
+      {%- assign parts = title | split: ' ("' -%}{%- assign title = parts[0] -%}{%- assign sub = parts[1] | prepend: '"' | remove_last: ")" -%}
+    {%- elsif item_type == "talk" or item_type == "work" -%}{%- assign sub = item.venue | default: item.summary -%}{%- endif %}
+  <p class="item-title"><a class="ul" href="{{ item.link | default: item.url }}">{{ title }}</a> <span aria-hidden="true">→</span></p>
+  {%- if sub and sub != "" %}<p class="item-sub">{{ sub }}</p>{% endif -%}
+  {%- endif %}
+</li>

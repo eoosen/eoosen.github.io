@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%- include topic-counts.html -%}
+<main id="main" class="page">
+  <header class="page-head">
+    <p class="kicker"><a href="{{ '/notes/' | relative_url }}">Notes</a> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+  </header>
+  <article class="single-note">
+    <div class="single-note-text">{{ content }}</div>
+    {% if page.link %}<p><a class="ul" href="{{ page.link }}">{{ page.link }}</a></p>{% endif %}
+    <p class="single-note-tags"><a class="tag tag-mode" href="{{ '/notes/' | relative_url }}#{{ page.mode }}">#{{ page.mode }}</a>{% for t in page.topics %} <span class="tag tag-topic is-quiet">#{{ t }}</span>{% endfor %}</p>
+  </article>
+  <p class="back"><a class="ul" href="{{ '/notes/' | relative_url }}">← All notes</a></p>
+  {% include footer.html %}
+</main>

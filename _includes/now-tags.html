@@ -1,0 +1,11 @@
+{%- assign n = include.now -%}
+{%- assign modes = "reading,making,wondering" | split: "," -%}
+<div class="now-tags">
+  {%- for m in modes -%}
+    {%- case m -%}{%- when "reading" -%}{%- assign v = n.reading -%}{%- when "making" -%}{%- assign v = n.making -%}{%- else -%}{%- assign v = n.wondering -%}{%- endcase -%}
+    {%- if v and v != "" -%}
+      {%- if include.link %}<a class="chip" href="{{ '/notes/' | relative_url }}#{{ m }}"><span class="chip-k">{{ m }}</span> · {{ v }}</a>
+      {%- else %}<button type="button" class="chip" data-mode-filter="{{ m }}" aria-pressed="false" aria-label="Show {{ m }} notes ({{ m }}: {{ v }})"><span class="chip-k">{{ m }}</span> · {{ v }}</button>{% endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+</div>

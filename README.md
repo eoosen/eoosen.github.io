@@ -1,120 +1,142 @@
-> March, 2016: If you're on an old version of Jekyll Now and run into a) build warnings or b) syntax highlighting issues caused by [Jekyll 3 and GitHub Pages updates](https://github.com/blog/2100-github-pages-now-faster-and-simpler-with-jekyll-3-0), just :sparkles:[update your _config.yml](https://github.com/barryclark/jekyll-now/pull/445/files):sparkles: and you'll be set!
+# ericoosenbrug.com
 
-# Jekyll Now
+The source for [ericoosenbrug.com](https://ericoosenbrug.com): a Jekyll site hosted on GitHub Pages from this public repository. GitHub rebuilds the site a few minutes after every change to the `master` branch.
 
-**Jekyll** is a static site generator that's perfect for GitHub hosted blogs ([Jekyll Repository](https://github.com/jekyll/jekyll))
+**Everything in this repository is public.** Never add a personal email address, phone number or home address, or anything private. The employer is named only as "BC Public Service".
 
-**Jekyll Now** makes it easier to create your Jekyll blog, by eliminating a lot of the up front setup.
+## The easy way: send a message
 
-- You don't need to touch the command line
-- You don't need to install/configure ruby, rvm/rbenv, ruby gems :relaxed:
-- You don't need to install runtime dependencies like markdown processors, Pygments, etc
-- If you're on Windows, this will make setting up Jekyll a lot easier
-- It's easy to try out, you can just delete your forked repository if you don't like it
+The simplest way to update the site is one message to Claude Duet in the personal-website channel, in plain words, like the monthly template below. Duet writes the files, puts the change live and tells you what changed. (From this workspace it couldn't reach the Wayback Machine in December 2026, so it may hand you links to save instead.) Nothing else is needed.
 
-In a few minutes you'll be set up with a minimal, responsive blog like the one below giving you more time to spend on writing epic blog posts!
+## By hand on GitHub (no software needed)
 
-![Jekyll Now Theme Screenshot](/images/jekyll-now-theme-screenshot.jpg "Jekyll Now Theme Screenshot")
+1. Open the folder on GitHub: [notes](https://github.com/eoosen/eoosen.github.io/tree/master/_notes), [now](https://github.com/eoosen/eoosen.github.io/tree/master/_now), [work](https://github.com/eoosen/eoosen.github.io/tree/master/_work) or [elsewhere](https://github.com/eoosen/eoosen.github.io/tree/master/_elsewhere).
+2. Choose **Add file**, then **Create new file**.
+3. Name it like the others (for a note: `2027-01-15-short-slug.md`).
+4. Paste the matching blank from [`_templates`](_templates/) and fill it in.
+5. Choose **Commit changes**. The site updates in a few minutes.
 
-## Quick Start
+If a change has a mistake that stops the site from building, the live site keeps its last good version, and the failed build shows in the repository's **Actions** tab.
 
-### Step 1) Fork Jekyll Now to your User Repository
+## File formats
 
-Fork this repo, then rename the repository to yourgithubusername.github.io.
+Content lives in collections, one Markdown file per item. Copy the format below, change the values, and commit. Dates use the site's time zone (Vancouver). Once an item is published, don't rename its file: the file name is part of its permanent address.
 
-Your Jekyll blog will often be viewable immediately at <https://yourgithubusername.github.io> (if it's not, you can often force it to build by completing step 2)
+### Note: `_notes/YYYY-MM-DD-short-slug.md`
 
-![Step 1](/images/step1.gif "Step 1")
+```yaml
+---
+date: 2026-12-18 14:30
+mode: wondering        # reading | making | wondering (required, exactly one)
+topics: [epistemology] # optional; a topic becomes a clickable filter once 3 notes use it
+link:                  # optional URL
+---
+The note text, about 280 characters.
+```
 
-### Step 2) Customize and view your site
+Address: `/notes/YYYY-MM-DD-short-slug/`. Notes appear on the home page, the Notes page, the Archive and the RSS feed.
 
-Enter your site name, description, avatar and many other options by editing the _config.yml file. You can easily turn on Google Analytics tracking, Disqus commenting and social icons here too.
+### Now: `_now/YYYY-MM.md` (one per month; never overwrite an old one)
 
-Making a change to _config.yml (or any file in your repository) will force GitHub Pages to rebuild your site with jekyll. Your rebuilt site will be viewable a few seconds later at <https://yourgithubusername.github.io> - if not, give it ten minutes as GitHub suggests and it'll appear soon
+```yaml
+---
+date: 2026-12-18
+summary: "One or two sentences for the home card."
+reading: "[book or article]"
+making: "[project]"
+wondering: "[question]"
+---
+The fuller Now for the /now page: a few short paragraphs, written the way I'd catch up an old friend.
+```
 
-> There are 3 different ways that you can make changes to your blog's files:
+The home page Now card shows the newest file's `summary`, ending "More on my now page →". The `/now` page shows its full text, the date and the nownownow.com line, with every older Now under "Previously". Old ones also stay in the Archive, each at `/now/YYYY-MM/`.
 
-> 1. Edit files within your new username.github.io repository in the browser at GitHub.com (shown below).
-> 2. Use a third party GitHub content editor, like [Prose by Development Seed](http://prose.io). It's optimized for use with Jekyll making markdown editing, writing drafts, and uploading images really easy.
-> 3. Clone down your repository and make updates locally, then push them to your GitHub repository.
+How to write it: what I'd tell a friend I hadn't seen in a year. My focus and priorities, not news, holidays or reactions to events.
 
-![_config.yml](/images/config.png "_config.yml")
+### Work item: `_work/YYYY-MM-DD-short-slug.md`
 
-### Step 3) Publish your first blog post
+```yaml
+---
+date: 2026-11-04
+kind: dataviz          # dataviz | report | talk | writing | publication
+title: "Title"
+venue: "Event or journal" # optional; used for talks and publications
+event_link:            # optional; e.g. the conference programme for a talk
+summary: "One line."
+link: https://...
+slides:                # optional; path to a PDF in /assets/talks/
+image:                 # optional; path in /assets/img/work/
+archived:              # optional; Wayback Machine snapshot of the link
+selected: true         # show on the home page (only if earlier is false)
+earlier: false         # true = label as earlier work; Work page and Archive only
+---
+```
 
-Edit `/_posts/2014-3-3-Hello-World.md` to publish your first blog post. This [Markdown Cheatsheet](http://www.jekyllnow.com/Markdown-Style-Guide/) might come in handy.
+Optional extra fields used by older items:
 
-![First Post](/images/first-post.png "First Post")
+- `precision: month` or `precision: year` when only the month or year is known (set `date` to the first day, e.g. `2017-12-01`). The site then shows "Dec 2017" or "2017".
+- `citation: "..."` for publications: the full citation, shown instead of the title (Markdown italics and bold work).
+- `archive: false` to keep an item off the Archive (used for the "More on Tableau Public" link).
 
-> You can add additional posts in the browser on GitHub.com too! Just hit the + icon in `/_posts/` to create new content. Just make sure to include the [front-matter](http://jekyllrb.com/docs/frontmatter/) block at the top of each new blog post and make sure the post's filename is in this format: year-month-day-title.md
+Files go with the item: images in `/assets/img/work/`, slides in `/assets/talks/`.
 
-## Local Development
+### Elsewhere: `_elsewhere/YYYY-MM-DD-short-slug.md`
 
-1. Install Jekyll and plug-ins in one fell swoop. `gem install github-pages` This mirrors the plug-ins used by GitHub Pages on your local machine including Jekyll, Sass, etc.
-2. Clone down your fork `git clone https://github.com/yourusername/yourusername.github.io.git`
-3. Serve the site and watch for markup/sass changes `jekyll serve`
-4. View your website at http://127.0.0.1:4000/
-5. Commit any changes and push everything to the master branch of your GitHub user repository. GitHub Pages will then rebuild and serve your website.
+For anything published on another site (blog posts, articles, podcasts). Link to it; don't copy it.
 
-## Moar!
+```yaml
+---
+date: 2026-12-02
+source: "Thinking Through AI" # or LinkedIn, a podcast, a publication...
+title: "Title or first words"
+summary: "One line."       # optional
+link: https://...
+archived:                 # optional; Wayback Machine snapshot of the link
+---
+```
 
-I've created a more detailed walkthrough, [**Build A Blog With Jekyll And GitHub Pages**](http://www.smashingmagazine.com/2014/08/01/build-blog-jekyll-github-pages/) over at the Smashing Magazine website. Check it out if you'd like a more detailed walkthrough and some background on Jekyll. :metal:
+Items whose source is "Thinking Through AI" are marked as blog posts in the stream. If two posts share a date, give them times (e.g. `2026-06-12 12:00` and `2026-06-12 11:00`) so the newer one comes first.
 
-It covers:
+### Milestone: add to `_data/milestones.yml`
 
-- A more detailed walkthrough of setting up your Jekyll blog
-- Common issues that you might encounter while using Jekyll
-- Importing from Wordpress, using your own domain name, and blogging in your favorite editor
-- Theming in Jekyll, with Liquid templating examples
-- A quick look at Jekyll 2.0’s new features, including Sass/Coffeescript support and Collections
+```yaml
+- date: 2020-11      # year, or year-month
+  title: "PhD, York University"
+  summary: "Historical, theoretical and critical studies of psychology"
+  link:              # optional
+```
 
-## Jekyll Now Features
+## Saving web archive copies
 
-✓ Command-line free _fork-first workflow_, using GitHub.com to create, customize and post to your blog  
-✓ Fully responsive and mobile optimized base theme (**[Theme Demo](http://jekyllnow.com)**)  
-✓ Sass/Coffeescript support using Jekyll 2.0  
-✓ Free hosting on your GitHub Pages user site  
-✓ Markdown blogging  
-✓ Syntax highlighting  
-✓ Disqus commenting  
-✓ Google Analytics integration  
-✓ SVG social icons for your footer  
-✓ 3 http requests, including your avatar  
+When a work or Elsewhere item links out, save the page at <https://web.archive.org/save>, then paste the snapshot's address into the item's `archived` field. If the original ever disappears, switch `link` to the archived address.
 
-✘ No installing dependencies
-✘ No need to set up local development  
-✘ No configuring plugins  
-✘ No need to spend time on theming  
-✘ More time to code other things ... wait ✓!  
+## Monthly update template
 
-## Questions?
+One message a month, in plain words:
 
-[Open an Issue](https://github.com/barryclark/jekyll-now/issues/new) and let's chat!
+> Monthly update for ericoosenbrug.com:
+> **Now:** [a few short paragraphs, plus a one-or-two-sentence summary for the home card]
+> **Reading:** [title] · **Making:** [thing] · **Wondering:** [question]
+> **Notes:** [any notes, each with reading / making / wondering]
+> **Elsewhere:** [links to anything I published elsewhere this month]
+> **Work:** [anything finished, with a link]
+> Save Wayback snapshots for any new links, and confirm what you changed.
 
-## Other forkable themes
+Content updates (notes, Now, Elsewhere, work items) can go straight to `master`. Changes to design or layout go on a separate branch first, for a preview.
 
-You can use the [Quick Start](https://github.com/barryclark/jekyll-now#quick-start) workflow with other themes that are set up to be forked too! Here are some of my favorites:
+## Where things are
 
-- [Hyde](https://github.com/poole/hyde) by MDO
-- [Lanyon](https://github.com/poole/lanyon) by MDO
-- [mojombo.github.io](https://github.com/mojombo/mojombo.github.io) by Tom Preston-Werner
-- [Left](https://github.com/holman/left) by Zach Holman
-- [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) by Michael Rose
-- [Skinny Bones](https://github.com/mmistakes/skinny-bones-jekyll) by Michael Rose
+| Path | What it is |
+|---|---|
+| `_config.yml` | Site settings: title, identity line, footer text, form key, analytics |
+| `_data/navigation.yml` | The numbered links in the left column |
+| `_layouts/`, `_includes/` | Page templates |
+| `assets/css/site.css` | Colours (top of the file), type and layout |
+| `assets/js/site.js` | Live clock and season, "updated N days ago", filters, contact form |
+| `assets/fonts/` | Fraunces, Inter and JetBrains Mono (SIL Open Font License) |
+| `feed.xml` | The RSS feed of notes |
+| `now.html`, `about.md`, `work.html`, `notes.html`, `archive.html`, `say-hello.html`, `colophon.md`, `404.html` | The pages |
 
-## Credits
+## Running it on a computer (optional)
 
-- [Jekyll](https://github.com/jekyll/jekyll) - Thanks to its creators, contributors and maintainers.
-- [SVG icons](https://github.com/neilorangepeel/Free-Social-Icons) - Thanks, Neil Orange Peel. They're beautiful.
-- [Solarized Light Pygments](https://gist.github.com/edwardhotchkiss/2005058) - Thanks, Edward.
-- [Joel Glovier](http://joelglovier.com/writing/) - Great Jekyll articles. I used Joel's feed.xml in this repository.
-- [David Furnes](https://github.com/dfurnes), [Jon Uy](https://github.com/jonuy), [Luke Patton](https://github.com/lkpttn) - Thanks for the design/code reviews.
-- [Bart Kiers](https://github.com/bkiers), [Florian Simon](https://github.com/vermluh), [Henry Stanley](https://github.com/henryaj), [Hun Jae Lee](https://github.com/hunjaelee), [Javier Cejudo](https://github.com/javiercejudo), [Peter Etelej](https://github.com/etelej), [Ben Abbott](https://github.com/jaminscript), [Ray Nicholus](https://github.com/rnicholus), [Erin Grand](https://github.com/eringrand), [Léo Colombaro](https://github.com/LeoColomb), [Dean Attali](https://github.com/daattali), [Clayton Errington](https://github.com/cjerrington), [Colton Fitzgerald](https://github.com/coltonfitzgerald), [Trace Mayer](https://github.com/sunnankar) - Thanks for your [fantastic contributions](https://github.com/barryclark/jekyll-now/commits/master) to the project!
-
-## Contributing
-
-Issues and Pull Requests are greatly appreciated. If you've never contributed to an open source project before I'm more than happy to walk you through how to create a pull request.
-
-You can start by [opening an issue](https://github.com/barryclark/jekyll-now/issues/new) describing the problem that you're looking to resolve and we'll go from there.
-
-I want to keep Jekyll Now as minimal as possible. Every line of code should be one that's useful to 90% of the people using it. Please bear that in mind when submitting feature requests. If it's not something that most people will use, it probably won't get merged. :guardsman:
+With Ruby installed: `gem install jekyll -v "~> 3.10" jekyll-feed jekyll-seo-tag jekyll-sitemap kramdown-parser-gfm webrick`, then `jekyll serve` in this folder and open <http://localhost:4000>.

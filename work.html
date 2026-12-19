@@ -1,0 +1,38 @@
+---
+layout: page
+title: Work
+number: "02"
+permalink: /work/
+---
+{%- assign talks = site.work | where: "kind", "talk" | sort: "date" | reverse -%}
+{%- assign pubs = site.work | where: "kind", "publication" | sort: "date" | reverse -%}
+{%- assign vizzes = site.work | where: "kind", "dataviz" | where_exp: "w", "w.image" | sort: "date" | reverse -%}
+{%- assign viz_more = site.work | where: "kind", "dataviz" | where_exp: "w", "w.image == nil" -%}
+{%- assign reports = site.work | where: "kind", "report" | sort: "date" | reverse -%}
+{%- assign writing = site.work | where: "kind", "writing" | sort: "date" | reverse -%}
+<nav class="jump" aria-label="On this page"><a class="ul" href="#talks">Talks</a><a class="ul" href="#publications">Publications</a><a class="ul" href="#data-viz">Data viz</a>{% if reports.size > 0 %}<a class="ul" href="#reports">Reports</a>{% endif %}{% if writing.size > 0 %}<a class="ul" href="#writing">Writing</a>{% endif %}</nav>
+
+<section class="work-group" id="talks">
+  <h2 class="group-title kind-talk">Talks</h2>
+  <ol class="work-list">
+  {%- for w in talks %}{% include work-entry.html item=w %}{% endfor %}
+  </ol>
+</section>
+
+<section class="work-group" id="publications">
+  <h2 class="group-title kind-work">Publications</h2>
+  <ol class="work-list">
+  {%- for w in pubs %}{% include work-entry.html item=w %}{% endfor %}
+  </ol>
+</section>
+
+<section class="work-group" id="data-viz">
+  <h2 class="group-title kind-work">Data viz</h2>
+  <ol class="work-list">
+  {%- for w in vizzes %}{% include work-entry.html item=w %}{% endfor %}
+  </ol>
+  {%- for w in viz_more %}<p class="more"><a class="ul" href="{{ w.link }}">{{ w.title }}</a> <span aria-hidden="true">→</span> <span class="muted">{{ w.summary }}</span></p>{% endfor %}
+</section>
+
+{% if reports.size > 0 %}<section class="work-group" id="reports"><h2 class="group-title kind-work">Reports</h2><ol class="work-list">{% for w in reports %}{% include work-entry.html item=w %}{% endfor %}</ol></section>{% endif %}
+{% if writing.size > 0 %}<section class="work-group" id="writing"><h2 class="group-title kind-work">Writing</h2><ol class="work-list">{% for w in writing %}{% include work-entry.html item=w %}{% endfor %}</ol></section>{% endif %}

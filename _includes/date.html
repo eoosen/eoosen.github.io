@@ -1,0 +1,4 @@
+{%- assign date_val_ = include.item.date -%}
+{%- assign date_fmt_ = include.format | default: "%b %-d" -%}
+{%- assign date_mfmt_ = include.month_format | default: "%b %Y" -%}
+{%- if include.item.precision == "year" -%}{{ date_val_ | date: "%Y" }}{%- elsif include.item.precision == "month" -%}{{ date_val_ | date: date_mfmt_ }}{%- else -%}{{ date_val_ | date: date_fmt_ }}{%- endif -%}

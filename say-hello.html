@@ -1,0 +1,47 @@
+---
+layout: page
+title: Say hello
+number: "04"
+heading: "Fill in the blanks."
+subline: "Thirty seconds, tops. I read everything."
+body_class: page-hello
+permalink: /say-hello/
+---
+<form class="hello" action="https://api.web3forms.com/submit" method="POST" data-hello>
+  <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+  <input type="hidden" name="subject" value="Say hello: new message from ericoosenbrug.com">
+  <input type="hidden" name="from_name" value="ericoosenbrug.com">
+  <input type="hidden" name="topic" value="" data-topic>
+  <input type="checkbox" name="botcheck" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <p class="blank-line">
+    <label for="hello-name">Hi Eric, I'm</label>
+    <input id="hello-name" name="name" type="text" class="blank" placeholder="your name" autocomplete="name" required>,
+    <span id="topic-label">and I'd like to talk about…</span>
+  </p>
+  <div class="topics" role="group" aria-labelledby="topic-label">
+    <button type="button" class="topic t-ruby" data-topic-choice="a talk or event" aria-pressed="false">a talk or event</button>
+    <button type="button" class="topic t-sapphire" data-topic-choice="a project or contract" aria-pressed="false">a project or contract</button>
+    <button type="button" class="topic t-sapphire" data-topic-choice="data or dataviz" aria-pressed="false">data or dataviz</button>
+    <button type="button" class="topic t-amethyst" data-topic-choice="research" aria-pressed="false">research</button>
+    <button type="button" class="topic t-emerald" data-topic-choice="something unusual" aria-pressed="false">something unusual</button>
+    <button type="button" class="topic t-emerald" data-topic-choice="nothing, just saying hi" aria-pressed="false">nothing, just saying hi</button>
+  </div>
+
+  <label class="label" for="hello-more">Say a little more (optional)</label>
+  <textarea id="hello-more" name="message" rows="4" placeholder="A sentence or two." data-more></textarea>
+
+  <p class="blank-line">
+    <label for="hello-email">You can reach me at</label>
+    <input id="hello-email" name="email" type="email" class="blank" placeholder="you@somewhere" autocomplete="email" required>.
+  </p>
+
+  <button type="submit" class="send">Send it ↗</button>
+  <p class="form-note">Your message comes straight to my inbox. Nothing is stored on this site.</p>
+  <p class="form-error" role="alert" hidden data-error></p>
+</form>
+
+<div class="thanks" hidden data-thanks tabindex="-1">
+  {% include sprig.html class="grow" %}
+  <p class="thanks-text">Thanks, it's on its way. I usually reply within a week.</p>
+</div>

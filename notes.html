@@ -1,0 +1,33 @@
+---
+layout: page
+title: Notes
+number: "03"
+subline: "Short thoughts, finds and questions, newest first."
+permalink: /notes/
+---
+{%- include topic-counts.html -%}
+{%- assign notes = site.notes | sort: "date" | reverse -%}
+<div class="filters notes-filters" role="group" aria-label="Show notes">
+  <button type="button" data-filter="all" aria-pressed="true">All</button>
+  <button type="button" data-mode-filter="reading" aria-pressed="false">#reading</button>
+  <button type="button" data-mode-filter="making" aria-pressed="false">#making</button>
+  <button type="button" data-mode-filter="wondering" aria-pressed="false">#wondering</button>
+  {%- for t in visible_topics %}
+  <button type="button" data-topic-filter="{{ t }}" aria-pressed="false">#{{ t }}</button>
+  {%- endfor %}
+</div>
+<p class="filter-status" hidden><span data-filter-text></span> <button type="button" class="clear" data-clear>Show all notes</button></p>
+<ol class="stream notes-stream" data-stream>
+  {%- assign current_month = "" -%}
+  {%- for item in notes -%}
+    {%- assign m = item.date | date: "%Y-%m" -%}
+    {%- if m != current_month -%}
+      {%- unless forloop.first %}</ol></li>{% endunless %}
+    <li class="month"><h2 class="month-label">{{ item.date | date: "%B %Y" }}</h2><ol>
+      {%- assign current_month = m -%}
+    {%- endif %}
+      {% include stream-item.html item=item %}
+    {%- if forloop.last %}</ol></li>{% endif -%}
+  {%- endfor %}
+</ol>
+<p class="feed-line"><a class="ul" href="{{ '/feed.xml' | relative_url }}">Follow the notes by RSS</a></p>

@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<main id="main" class="page">
+  <header class="page-head">
+    <p class="kicker"><a href="{{ '/now/' | relative_url }}">Now</a> · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %Y" }}</time></p>
+    <h1 class="now-heading">What I was up to in {{ page.date | date: "%B %Y" }}</h1>
+  </header>
+  <div class="page-body">
+    <div class="now-full">{{ content }}</div>
+    {% include now-tags.html now=page link=true %}
+    {%- assign nows = site.now | sort: "date" | reverse -%}
+    {% if nows.size > 1 %}
+    <h2 class="label">Previously</h2>
+    <ul class="plain-list">{% for n in nows %}{% unless n.url == page.url %}<li><a class="ul" href="{{ n.url | relative_url }}">{{ n.date | date: "%B %Y" }}</a></li>{% endunless %}{% endfor %}</ul>
+    {% endif %}
+  </div>
+  {% include footer.html %}
+</main>

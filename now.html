@@ -1,0 +1,30 @@
+---
+layout: default
+title: Now
+strip: now
+permalink: /now/
+---
+{%- assign nows = site.now | sort: "date" | reverse -%}
+{%- assign current = nows.first -%}
+<main id="main" class="page">
+  <header class="page-head">
+    <p class="kicker">Now</p>
+    <h1>Now</h1>
+  </header>
+  <div class="page-body">
+    {%- if current %}
+    <div class="now-full">{{ current.content | markdownify }}</div>
+    {% include now-tags.html now=current link=true %}
+    <p class="now-stamp">Updated <time datetime="{{ current.date | date_to_xmlschema }}">{{ current.date | date: "%B %-d, %Y" }}</time>. This is a <a href="https://nownownow.com/about">now page</a>.</p>
+    {%- endif %}
+    {%- if nows.size > 1 %}
+    <h2>Previously</h2>
+    <ol class="previously">
+      {%- for n in nows offset: 1 %}
+      <li><a class="ul" href="{{ n.url | relative_url }}">{{ n.date | date: "%B %Y" }}</a>{% if n.summary %} <span class="muted">{{ n.summary }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ol>
+    {%- endif %}
+  </div>
+  {% include footer.html %}
+</main>
