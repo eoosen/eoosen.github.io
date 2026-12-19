@@ -206,3 +206,8 @@ button.tag:hover,a.tag:hover,.tag[aria-pressed="true"]{background:var(--emerald)
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Streams inside inner pages keep the home page's look */
+.page-body li.month{padding-left:0;margin-bottom:0}
+.page-body .month-label{font:400 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.page-body .stream .item,.page-body .stream .arc{margin-bottom:0}
