@@ -4,7 +4,21 @@ The source for [ericoosenbrug.com](https://ericoosenbrug.com): a Jekyll site hos
 
 **Everything in this repository is public.** Never add a personal email address, phone number or home address, or anything private. The employer is named only as "BC Public Service".
 
-## Adding content
+## The easy way: send a message
+
+The simplest way to update the site is one message to Claude Duet in the personal-website channel, in plain words, like the monthly template below. Duet writes the files, puts the change live and tells you what changed. (From this workspace it couldn't reach the Wayback Machine in December 2026, so it may hand you links to save instead.) Nothing else is needed.
+
+## By hand on GitHub (no software needed)
+
+1. Open the folder on GitHub: [notes](https://github.com/eoosen/eoosen.github.io/tree/master/_notes), [now](https://github.com/eoosen/eoosen.github.io/tree/master/_now), [work](https://github.com/eoosen/eoosen.github.io/tree/master/_work) or [elsewhere](https://github.com/eoosen/eoosen.github.io/tree/master/_elsewhere).
+2. Choose **Add file**, then **Create new file**.
+3. Name it like the others (for a note: `2027-01-15-short-slug.md`).
+4. Paste the matching blank from [`_templates`](_templates/) and fill it in.
+5. Choose **Commit changes**. The site updates in a few minutes.
+
+If a change has a mistake that stops the site from building, the live site keeps its last good version, and the failed build shows in the repository's **Actions** tab.
+
+## File formats
 
 Content lives in collections, one Markdown file per item. Copy the format below, change the values, and commit. Dates use the site's time zone (Vancouver). Once an item is published, don't rename its file: the file name is part of its permanent address.
 

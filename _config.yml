@@ -91,3 +91,4 @@ exclude:
   - Gemfile.lock
   - _posts
   - images
+  - _templates

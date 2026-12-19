@@ -9,11 +9,10 @@
     return { y: +p.year, m: +p.month, d: +p.day };
   }
   function season(p) {
-    // Follows the solstices and equinoxes (approximate dates)
-    var md = p.m * 100 + p.d;
-    if (md >= 1221 || md < 320) return "Winter";
-    if (md < 621) return "Spring";
-    if (md < 922) return "Summer";
+    // Calendar seasons: December to February is winter, and so on
+    if (p.m === 12 || p.m <= 2) return "Winter";
+    if (p.m <= 5) return "Spring";
+    if (p.m <= 8) return "Summer";
     return "Autumn";
   }
   var clock = document.querySelector("[data-clock]");

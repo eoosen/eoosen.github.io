@@ -1,5 +1,5 @@
 ---
-date: 2026-12-18 12:02
+date: 2026-12-12 09:40
 mode: wondering
 topics: [surveys]
 link:
