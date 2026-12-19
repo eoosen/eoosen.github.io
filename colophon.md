@@ -1,12 +1,14 @@
 ---
 layout: page
 title: Colophon
-kicker: How this site is made
+strip: colophon
 permalink: /colophon/
 ---
 
-Built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages.
+This site is built with Jekyll and hosted on GitHub Pages, from plain text files in a public repository. The type is Fraunces, Inter and JetBrains Mono. The colours are four jewel tones: amethyst, emerald, sapphire and ruby. I planned and designed it with help from Claude.
 
-Set in Space Grotesk, Inter and IBM Plex Mono, from Google Fonts.
+I count visits with GoatCounter: no cookies, no tracking of individuals.
 
-[PLACEHOLDER: anything else you'd like to say about how and why you built it.]
+Nothing here gets quietly deleted. Older things are marked as older, so the site doubles as a record of what I was doing and thinking at the time.
+
+Views here are my own and don't represent my employer.

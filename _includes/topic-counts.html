@@ -1,0 +1,9 @@
+{%- comment -%} Sets visible_topics: topics used by at least site.topic_threshold notes {%- endcomment -%}
+{%- assign all_topics = "" | split: "" -%}
+{%- for n in site.notes -%}{%- for t in n.topics -%}{%- assign all_topics = all_topics | push: t -%}{%- endfor -%}{%- endfor -%}
+{%- assign unique_topics = all_topics | uniq | sort -%}
+{%- assign visible_topics = "" | split: "" -%}
+{%- for t in unique_topics -%}
+  {%- assign c = 0 -%}{%- for x in all_topics -%}{%- if x == t -%}{%- assign c = c | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if c >= site.topic_threshold -%}{%- assign visible_topics = visible_topics | push: t -%}{%- endif -%}
+{%- endfor -%}

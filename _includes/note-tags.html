@@ -1,0 +1,6 @@
+{%- comment -%} Mode tag (always a filter) and topic tags (a filter once a topic has enough notes) {%- endcomment -%}
+<button type="button" class="tag tag-mode" data-mode-filter="{{ include.note.mode }}" aria-label="Show {{ include.note.mode }} notes">#{{ include.note.mode }}</button>
+{%- for t in include.note.topics -%}
+  {%- if visible_topics contains t %} <button type="button" class="tag tag-topic" data-topic-filter="{{ t }}" aria-label="Show notes about {{ t }}">#{{ t }}</button>
+  {%- else %} <span class="tag tag-topic is-quiet">#{{ t }}</span>{%- endif -%}
+{%- endfor -%}

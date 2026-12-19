@@ -1,5 +1,0 @@
-{% if page.excerpt %}{% assign desc = page.excerpt | strip_html | strip_newlines | truncate: 160 %}{% elsif page.description %}{% assign desc = page.description %}{% else %}{% assign desc = site.description %}{% endif %}
-<meta name="description" content="{{ desc | escape }}">
-<meta name="author" content="{{ site.name }}">
-<meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.name }}{% endif %}">
-<meta property="og:description" content="{{ desc | escape }}">

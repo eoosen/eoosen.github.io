@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{%- include item-type.html item=page -%}
+<main id="main" class="page">
+  <header class="page-head">
+    <p class="kicker kicker-{{ item_type }}"><a href="{{ '/work/' | relative_url }}">Work</a> · {{ page.kind | replace: "dataviz", "data viz" | capitalize }} · <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html item=page format="%B %-d, %Y" month_format="%B %Y" %}</time>{% if page.earlier %} · <span class="label-earlier">Earlier work</span>{% endif %}</p>
+    <h1 class="work-title">{{ page.title }}</h1>
+    {% if page.venue %}<p class="subline">{{ page.venue }}</p>{% endif %}
+  </header>
+  <div class="page-body">
+    {% if page.citation %}<p class="citation">{{ page.citation | markdownify | remove: "<p>" | remove: "</p>" }}</p>{% endif %}
+    {% if page.summary %}<p>{{ page.summary }}</p>{% endif %}
+    {% if page.image %}<p><img class="work-image" src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy"></p>{% endif %}
+    {% include work-links.html item=page %}
+  </div>
+  {% include footer.html %}
+</main>

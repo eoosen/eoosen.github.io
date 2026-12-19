@@ -1,0 +1,8 @@
+<div class="strip">
+  {% if page.layout == "home" %}
+    <span class="strip-live"><span>{{ site.location }}</span> · <span data-clock>{{ site.time | date: "%b %-d" }}</span> · <span data-season></span></span>
+  {% else %}
+    <a class="strip-back" href="{{ '/' | relative_url }}">← {{ site.title }}</a>
+  {% endif %}
+  <span class="strip-id">ericoosenbrug.com{% if page.number %} / {{ page.number }}{% elsif page.strip %} / {{ page.strip }}{% endif %}</span>
+</div>

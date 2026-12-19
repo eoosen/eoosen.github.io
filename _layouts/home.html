@@ -1,61 +1,65 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <div class="hero-text">
-    <p class="kicker">{{ page.kicker }}</p>
-    <h1>{{ page.headline }}</h1>
-    <p class="lede">{{ page.lede }}</p>
-    <div class="buttons">
-      <a class="button" href="{{ site.baseurl }}/dispatches/">Read the dispatches</a>
-      <a class="button button-outline" href="{{ site.baseurl }}/the-work/">See the work</a>
-    </div>
-  </div>
-  <div class="hero-chart">
-    {% include dot-chart.html %}
-  </div>
-</section>
+{%- include topic-counts.html -%}
+{%- assign now = site.now | sort: "date" | last -%}
+{%- assign recent_work = site.work | where_exp: "w", "w.selected == true" | where_exp: "w", "w.earlier != true" -%}
+{%- assign stream = site.notes | concat: recent_work | concat: site.elsewhere | sort: "date" | reverse -%}
+<div class="home">
+  <aside class="profile">
+    <img class="photo" src="{{ '/assets/img/eric-oosenbrug.jpg' | relative_url }}" alt="Eric Oosenbrug" width="240" height="240">
+    <h1 class="name">{{ site.title }}</h1>
+    <p class="identity">{{ site.description }}</p>
+    <nav class="numbered" aria-label="Main">
+      <ol>
+      {%- for link in site.data.navigation %}
+        <li><a href="{% if link.external %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}"{% if link.external %} target="_blank" rel="noopener"{% endif %}><span class="num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span> → <span class="ul">{{ link.title }}</span>{% if link.external %} ↗<span class="sr"> (opens in a new tab)</span>{% endif %}</a></li>
+      {%- endfor %}
+      </ol>
+    </nav>
+    <p class="signal"><span class="pulse" aria-hidden="true"></span>{{ site.open_to }}</p>
+    <p class="views">{{ site.views }} · <a href="{{ '/colophon/' | relative_url }}">Colophon</a></p>
+  </aside>
 
-<section class="path">
-  <h2 class="label">Path so far</h2>
-  <ol class="timeline">
-    {% for step in site.data.path %}
-      <li{% if step.next %} class="is-next"{% endif %}>
-        <p class="timeline-year">{{ step.year }}</p>
-        <p>{{ step.text }}</p>
-      </li>
-    {% endfor %}
-  </ol>
-</section>
+  <main id="main" class="stream-col">
+    {%- if now %}
+    <section class="now-card" aria-labelledby="now-label">
+      <div class="now-top">
+        <h2 class="label" id="now-label">Now</h2>
+        <p class="updated" data-updated="{{ now.date | date: '%Y-%m-%d' }}">Updated {{ now.date | date: "%b %-d" }}</p>
+      </div>
+      <div class="now-text">{{ now.content | markdownify }}</div>
+      {% include now-tags.html now=now %}
+      {% include sprig.html class="sway" %}
+    </section>
+    {%- endif %}
 
-<section class="cards">
-  <div class="card">
-    <h2 class="label">Dispatches</h2>
-    {% assign real_posts = site.posts %}
-    {% if real_posts.size > 0 %}
-      <ul class="card-list">
-        {% for post in real_posts limit: 3 %}
-          <li><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <ul class="card-list">
-        {% for title in page.draft_dispatches %}
-          <li><span>{{ title }}</span></li>
-        {% endfor %}
-      </ul>
-      <p class="card-note">Draft titles</p>
-    {% endif %}
-  </div>
-
-  <div class="card">
-    <h2 class="label">State of Play</h2>
-    {% include state-of-play.html %}
-  </div>
-
-  <div class="card card-dark">
-    <h2 class="label">Work with me</h2>
-    <p class="card-statement">{{ page.work_with_me }}</p>
-    <a href="{{ site.baseurl }}/say-hello/">Say hello</a>
-  </div>
-</section>
+    <section class="lately" aria-labelledby="lately-label">
+      <div class="lately-head">
+        <h2 class="label" id="lately-label">Lately</h2>
+        <div class="filters" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="note" aria-pressed="false">Notes</button>
+          <button type="button" data-filter="work" aria-pressed="false">Work</button>
+          <button type="button" data-filter="talk" aria-pressed="false">Talks</button>
+        </div>
+      </div>
+      <p class="filter-status" hidden><span data-filter-text></span> <button type="button" class="clear" data-clear>Show everything</button></p>
+      <ol class="stream" data-stream>
+      {%- assign current_month = "" -%}
+      {%- for item in stream -%}
+        {%- assign m = item.date | date: "%Y-%m" -%}
+        {%- if m != current_month -%}
+          {%- unless forloop.first %}</ol></li>{% endunless %}
+        <li class="month"><h3 class="month-label">{{ item.date | date: "%B %Y" }}</h3><ol>
+          {%- assign current_month = m -%}
+        {%- endif %}
+          {% include stream-item.html item=item %}
+        {%- if forloop.last %}</ol></li>{% endif -%}
+      {%- endfor %}
+      </ol>
+      <p class="everything"><a class="ul" href="{{ '/archive/' | relative_url }}">Everything, newest first →</a></p>
+    </section>
+    {% include footer.html %}
+  </main>
+</div>

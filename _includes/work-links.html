@@ -1,0 +1,9 @@
+{%- assign it = include.item -%}
+{%- if it.link or it.slides or it.event_link or it.archived -%}
+<p class="links">
+  {%- if it.kind == "talk" and it.link %}<a class="ul" href="{{ it.link }}">Read the series</a>{% elsif it.kind == "publication" and it.link %}<a class="ul" href="{{ it.link }}">Read it</a>{% elsif it.kind == "dataviz" and it.link %}<a class="ul" href="{{ it.link }}">{% if it.image %}See the viz{% else %}Open{% endif %}</a>{% elsif it.link %}<a class="ul" href="{{ it.link }}">Open</a>{% endif %}
+  {%- if it.slides %}<a class="ul" href="{{ it.slides | relative_url }}">Slides (PDF)</a>{% endif %}
+  {%- if it.event_link %}<a class="ul" href="{{ it.event_link }}">Programme</a>{% endif %}
+  {%- if it.archived %}<a class="ul archived" href="{{ it.archived }}">Archived copy</a>{% endif %}
+</p>
+{%- endif -%}

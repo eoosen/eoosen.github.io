@@ -1,4 +1,8 @@
 <footer class="site-footer">
-  <span>Posts and opinions are my own and not those of my employer.</span>
-  <span><a href="{{ site.baseurl }}/colophon/">Colophon</a> · Built with Jekyll</span>
+  <p>{{ site.views }}</p>
+  <nav aria-label="Footer">
+    <a href="{{ '/archive/' | relative_url }}">Archive</a>
+    <a href="{{ '/colophon/' | relative_url }}">Colophon</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
 </footer>

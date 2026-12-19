@@ -1,0 +1,57 @@
+---
+layout: page
+title: Archive
+heading: "Everything, newest first."
+subline: "Notes, Now entries, work, talks, things published elsewhere and milestones, by year and month."
+strip: archive
+permalink: /archive/
+---
+{%- assign docs = site.notes | concat: site.work | concat: site.elsewhere | concat: site.now | where_exp: "d", "d.archive != false" | sort: "date" | reverse -%}
+{%- assign this_year = site.time | date: "%Y" | plus: 0 -%}
+{%- assign first_year = 2008 -%}
+{%- assign month_names = "Sometime in,January,February,March,April,May,June,July,August,September,October,November,December" | split: "," -%}
+<nav class="jump years" aria-label="Years">
+{%- for y in (first_year..this_year) reversed -%}
+  {%- capture ys %}{{ y }}{% endcapture -%}
+  {%- assign has = false -%}
+  {%- for d in docs %}{% assign dy = d.date | date: "%Y" %}{% if dy == ys %}{% assign has = true %}{% break %}{% endif %}{% endfor -%}
+  {%- for ms in site.data.milestones %}{% capture md %}{{ ms.date }}{% endcapture %}{% assign my = md | slice: 0, 4 %}{% if my == ys %}{% assign has = true %}{% endif %}{% endfor -%}
+  {%- if has %}<a class="ul" href="#y{{ y }}">{{ y }}</a>{% endif -%}
+{%- endfor -%}
+</nav>
+{%- for y in (first_year..this_year) reversed -%}
+  {%- capture ys %}{{ y }}{% endcapture -%}
+  {%- capture year_html -%}
+  {%- for m in (0..12) reversed -%}
+    {%- capture mm %}{% if m < 10 %}0{% endif %}{{ m }}{% endcapture -%}
+    {%- capture month_html -%}
+      {%- for d in docs -%}
+        {%- assign dy = d.date | date: "%Y" -%}
+        {%- if dy != ys %}{% continue %}{% endif -%}
+        {%- if d.precision == "year" %}{% assign dm = "00" %}{% else %}{% assign dm = d.date | date: "%m" %}{% endif -%}
+        {%- if dm != mm %}{% continue %}{% endif -%}
+        {% include archive-item.html item=d %}
+      {%- endfor -%}
+      {%- for ms in site.data.milestones -%}
+        {%- capture md %}{{ ms.date }}{% endcapture -%}
+        {%- assign my = md | slice: 0, 4 -%}
+        {%- if my != ys %}{% continue %}{% endif -%}
+        {%- if md.size > 4 %}{% assign mmm = md | slice: 5, 2 %}{% else %}{% assign mmm = "00" %}{% endif -%}
+        {%- if mmm != mm %}{% continue %}{% endif %}
+        <li class="arc arc-milestone" id="milestone-{{ md }}-{{ forloop.index }}"><span class="marker" aria-hidden="true"></span><p class="meta"><span class="kind">Milestone</span> · {{ md }}</p><p class="item-title">{% if ms.link %}<a class="ul" href="{{ ms.link }}">{{ ms.title }}</a>{% else %}{{ ms.title }}{% endif %}</p>{% if ms.summary %}<p class="item-sub">{{ ms.summary }}</p>{% endif %}</li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign month_html = month_html | strip -%}
+    {%- if month_html != "" %}
+    <li class="month"><h3 class="month-label">{% if m == 0 %}Sometime in {{ y }}{% else %}{{ month_names[m] }} {{ y }}{% endif %}</h3><ol>{{ month_html }}</ol></li>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign year_html = year_html | strip -%}
+  {%- if year_html != "" %}
+<section class="archive-year" id="y{{ y }}">
+  <h2 class="year">{{ y }}</h2>
+  <ol class="stream archive">{{ year_html }}</ol>
+</section>
+  {%- endif -%}
+{%- endfor %}

@@ -1,13 +1,12 @@
-# Main menu, in order. "url" is the page's address on the site.
-- title: Hello
-  url: /
-- title: Eric
-  url: /eric/
-- title: The Work
-  url: /the-work/
-- title: Dispatches
-  url: /dispatches/
-- title: State of Play
-  url: /state-of-play/
-- title: Say Hello
+# Numbered links in the left column, in order
+- title: About me
+  url: /about/
+- title: Work
+  url: /work/
+- title: Notes
+  url: /notes/
+- title: Say hello
   url: /say-hello/
+- title: Thinking Through AI
+  url: https://ai.ericoosenbrug.com
+  external: true

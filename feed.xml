@@ -1,0 +1,29 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang }}">
+  <title>{{ site.title }}: notes</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html"/>
+  <id>{{ '/feed.xml' | absolute_url }}</id>
+  <author><name>{{ site.author.name }}</name></author>
+  {%- assign notes = site.notes | sort: "date" | reverse %}
+  <updated>{% if notes.size > 0 %}{{ notes.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+  {%- for n in notes limit: 50 %}
+  {%- assign plain = n.content | strip_html | strip | normalize_whitespace %}
+  <entry>
+    <title type="text">{{ plain | truncatewords: 12 | xml_escape }}</title>
+    <link href="{{ n.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ n.url | absolute_url }}</id>
+    <published>{{ n.date | date_to_xmlschema }}</published>
+    <updated>{{ n.date | date_to_xmlschema }}</updated>
+    <category term="{{ n.mode }}"/>
+    {%- for t in n.topics %}<category term="{{ t | xml_escape }}"/>{% endfor %}
+    <content type="html">{{ n.content | xml_escape }}{% if n.link %}{{ '<p><a href="' | append: n.link | append: '">' | append: n.link | append: '</a></p>' | xml_escape }}{% endif %}</content>
+  </entry>
+  {%- endfor %}
+</feed>
